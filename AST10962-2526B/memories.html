@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Memories · Six Flavors</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="memories-page">
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Six Flavors home">
+        <span class="logo-main">Six Flavors · Six Memories</span>
+        <span class="logo-sub">六味 · 六憶</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home <span class="zh-text" aria-hidden="true">主頁</span></a></li>
+        <li><a href="index.html#foods">Foods <span class="zh-text" aria-hidden="true">美食</span></a></li>
+        <li><a href="map.html">Map <span class="zh-text" aria-hidden="true">地圖</span></a></li>
+        <li><a href="timeline.html">Timeline <span class="zh-text" aria-hidden="true">時間軸</span></a></li>
+        <li><a href="memories.html">Memories <span class="zh-text" aria-hidden="true">記憶</span></a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language selection">
+          <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button class="lang-btn" data-lang="zh" aria-label="Chinese">中</button>
+        </div>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">Home / <span class="zh-text">主頁</span></a>
+    <a href="index.html#foods">Foods / <span class="zh-text">美食</span></a>
+    <a href="map.html">Map / <span class="zh-text">地圖</span></a>
+    <a href="timeline.html">Timeline / <span class="zh-text">時間軸</span></a>
+    <a href="memories.html">Memories / <span class="zh-text">記憶</span></a>
+    <div class="mobile-lang">
+      <button class="lang-btn btn btn-outline" data-lang="en">EN</button>
+      <button class="lang-btn btn btn-outline" data-lang="zh">中文</button>
+    </div>
+  </nav>
+
+  <main>
+    <header class="memories-header" aria-labelledby="memories-heading">
+      <div class="container">
+        <span class="section-label en-text">Community</span>
+        <span class="section-label zh-text">社群</span>
+        <h1 id="memories-heading">
+          <span class="en-text">Community Memories</span>
+          <span class="zh-text">社群記憶</span>
+        </h1>
+        <p class="en-text">Share your own memory of a disappearing food.</p>
+        <p class="zh-text">分享您對一種正在消逝的食物的記憶。</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="memories-layout">
+        <!-- Form -->
+        <div class="memories-form-card" aria-label="Share a memory form">
+          <h3>
+            <span class="en-text">Add Your Memory</span>
+            <span class="zh-text">新增您的記憶</span>
+          </h3>
+          <form id="memory-form" novalidate>
+            <div class="form-group">
+              <label for="memory-name">
+                <span class="en-text">Your Name</span>
+                <span class="zh-text">您的名字</span>
+              </label>
+              <input type="text" id="memory-name" name="name" required
+                     placeholder="e.g. Chan Tai-Man" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label for="food-select">
+                <span class="en-text">Which Food?</span>
+                <span class="zh-text">哪種食物？</span>
+              </label>
+              <select id="food-select" name="food">
+                <option value="" disabled selected>
+                  Select a food / 選擇食物
+                </option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="memory-text">
+                <span class="en-text">Your Memory</span>
+                <span class="zh-text">您的記憶</span>
+              </label>
+              <textarea id="memory-text" name="memory" required
+                        placeholder="Describe your memory of this food..."></textarea>
+            </div>
+            <div class="form-group">
+              <label>
+                <span class="en-text">Add a Photo (optional)</span>
+                <span class="zh-text">新增相片（選填）</span>
+              </label>
+              <div class="form-upload" id="upload-area" role="button" tabindex="0"
+                   aria-label="Click to upload photo">
+                <div class="form-upload-icon" aria-hidden="true">[ + ]</div>
+                <p class="en-text">Click to upload — JPG, PNG, max 2 MB</p>
+                <p class="zh-text">點擊上傳 — JPG、PNG，最大 2 MB</p>
+                <input type="file" id="photo-upload" accept="image/jpeg,image/png" aria-label="Upload photo">
+                <img id="upload-preview" class="upload-preview-img" src="" alt="" style="display:none">
+              </div>
+              <p class="upload-size-warning" id="upload-warning">
+                <span class="en-text">Image exceeds 2 MB. Please choose a smaller file.</span>
+                <span class="zh-text">相片超過 2 MB，請選擇較小的檔案。</span>
+              </p>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%">
+              <span class="en-text">Share Memory</span>
+              <span class="zh-text">分享記憶</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Gallery -->
+        <div aria-label="Memory gallery">
+          <div class="gallery-header">
+            <span class="section-label en-text">Memory Gallery</span>
+            <span class="section-label zh-text">記憶展覽館</span>
+            <h2>
+              <span class="en-text">Memories Shared by the Community</span>
+              <span class="zh-text">由社群分享的記憶</span>
+            </h2>
+          </div>
+          <p id="gallery-empty" style="display:none; color:var(--text-light); font-style:italic;">
+            <span class="en-text">No memories shared yet. Be the first.</span>
+            <span class="zh-text">尚未有人分享記憶。成為第一個吧。</span>
+          </p>
+          <div class="gallery-grid" id="memory-gallery" role="list" aria-label="Memory cards"></div>
+
+          <!-- Preservation note -->
+          <div class="info-block" style="margin-top:40px; background:var(--warm-paper);">
+            <h3>
+              <span class="en-text">Why Preserve?</span>
+              <span class="zh-text">為何保育？</span>
+            </h3>
+            <p class="en-text">When a food disappears, so does the social fabric around it — the vendor who knew your name, the queue of neighbours, the shared ritual of the first bite. Memories are the last archive.</p>
+            <p class="zh-text">當一種食物消逝，圍繞它的社會紐帶也隨之而去——那位記得你名字的小販、排隊的街坊鄰里、共同品嚐第一口的儀式。記憶是最後的檔案館。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-main">Six Flavors · Six Memories</span>
+          <span class="logo-sub">六味 · 六憶</span>
+          <p class="en-text">Documenting Hong Kong's disappearing street food culture through research, oral history, and community memory.</p>
+          <p class="zh-text">透過研究、口述歷史及社群記憶，記錄香港正在消逝的街頭飲食文化。</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="en-text">Quick Links</h4>
+          <h4 class="zh-text">快速連結</h4>
+          <ul>
+            <li><a href="index.html"><span class="en-text">Home</span><span class="zh-text">主頁</span></a></li>
+            <li><a href="map.html"><span class="en-text">Food Map</span><span class="zh-text">食物地圖</span></a></li>
+            <li><a href="timeline.html"><span class="en-text">Timeline</span><span class="zh-text">時間軸</span></a></li>
+            <li><a href="memories.html"><span class="en-text">Memories</span><span class="zh-text">記憶</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="en-text">About</h4>
+          <h4 class="zh-text">關於</h4>
+          <ul>
+            <li><a href="#"><span class="en-text">Our Mission</span><span class="zh-text">我們的使命</span></a></li>
+            <li><a href="#"><span class="en-text">Sources</span><span class="zh-text">資料來源</span></a></li>
+            <li><a href="#"><span class="en-text">Contact</span><span class="zh-text">聯絡</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/foods.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/memories-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Story · Six Flavors</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="Six Flavors home">
+        <span class="logo-main">Six Flavors · Six Memories</span>
+        <span class="logo-sub">六味 · 六憶</span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="index.html">Home <span class="zh-text" aria-hidden="true">主頁</span></a></li>
+        <li><a href="index.html#foods">Foods <span class="zh-text" aria-hidden="true">美食</span></a></li>
+        <li><a href="map.html">Map <span class="zh-text" aria-hidden="true">地圖</span></a></li>
+        <li><a href="timeline.html">Timeline <span class="zh-text" aria-hidden="true">時間軸</span></a></li>
+        <li><a href="memories.html">Memories <span class="zh-text" aria-hidden="true">記憶</span></a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-toggle" role="group" aria-label="Language selection">
+          <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+          <button class="lang-btn" data-lang="zh" aria-label="Chinese">中</button>
+        </div>
+      </div>
+      <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav" role="navigation" aria-label="Mobile navigation">
+    <a href="index.html">Home / <span class="zh-text">主頁</span></a>
+    <a href="index.html#foods">Foods / <span class="zh-text">美食</span></a>
+    <a href="map.html">Map / <span class="zh-text">地圖</span></a>
+    <a href="timeline.html">Timeline / <span class="zh-text">時間軸</span></a>
+    <a href="memories.html">Memories / <span class="zh-text">記憶</span></a>
+    <div class="mobile-lang">
+      <button class="lang-btn btn btn-outline" data-lang="en">EN</button>
+      <button class="lang-btn btn btn-outline" data-lang="zh">中文</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="food-hero" id="food-hero" aria-label="Food hero">
+      <img class="food-hero-bg" src="image/poster.png" alt="">
+      <div class="food-hero-overlay" aria-hidden="true"></div>
+      <div class="food-hero-content">
+        <div class="food-zh-name">食物名稱</div>
+        <div class="food-en-name">Food Name</div>
+        <div class="food-hero-tags"></div>
+      </div>
+    </section>
+
+    <!-- Description band (no soundscape button) -->
+    <section class="food-desc-section" id="food-desc-section" aria-label="Description">
+      <div class="container">
+        <div class="food-desc-row">
+          <div class="food-desc-text">
+            <span class="food-desc-label"></span>
+            <div class="food-desc-tagline"></div>
+            <div class="food-desc-era"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content -->
+    <section class="food-content section-sm" aria-label="Food story">
+      <div class="container">
+
+        <div class="food-layout">
+
+          <!-- Row 1: Origin text + image1 -->
+          <div class="story-row">
+            <div class="story-text" id="block-origin">
+              <h3><span class="en-text">Origin</span><span class="zh-text">起源</span></h3>
+              <p></p>
+            </div>
+            <div class="story-img" id="img-slot-1"></div>
+          </div>
+
+          <!-- Row 2: image2 + Era text -->
+          <div class="story-row story-row-reverse">
+            <div class="story-text" id="block-era">
+              <h3><span class="en-text">Golden Era</span><span class="zh-text">全盛時期</span></h3>
+              <p></p>
+            </div>
+            <div class="story-img" id="img-slot-2"></div>
+          </div>
+
+          <!-- Row 3: Significance text + image3 -->
+          <div class="story-row">
+            <div class="story-text" id="block-significance">
+              <h3><span class="en-text">Why It Mattered</span><span class="zh-text">文化意義</span></h3>
+              <p></p>
+            </div>
+            <div class="story-img" id="img-slot-3"></div>
+          </div>
+
+          <!-- Row 4: image4 + Decline text -->
+          <div class="story-row story-row-reverse">
+            <div class="story-text" id="block-decline">
+              <h3><span class="en-text">Why It Is Disappearing</span><span class="zh-text">為何正在消逝</span></h3>
+              <ul class="decline-list"></ul>
+            </div>
+            <div class="story-img" id="img-slot-4"></div>
+          </div>
+
+        </div>
+
+        <!-- Tracker + Related Foods -->
+        <div class="food-bottom-col">
+          <div class="disappearing-tracker" id="disappearing-tracker" aria-label="Disappearing tracker">
+            <div class="tracker-header">
+              <span class="tracker-title en-text">Disappearing Tracker</span>
+              <span class="tracker-title zh-text">消逝追蹤</span>
+              <span class="tracker-warning-text en-text">Estimates based on government hawker data and fieldwork interviews.</span>
+              <span class="tracker-warning-text zh-text">估算數據來源：政府小販資料及實地訪問。</span>
+            </div>
+            <div class="tracker-grid">
+              <div>
+                <p class="timer-label" id="chance-label"></p>
+                <div class="timer-count" id="chance-count">--<span>%</span></div>
+                <div class="timer-bar"><div class="timer-bar-fill" id="chance-bar" style="width:0%"></div></div>
+              </div>
+              <div>
+                <p class="timer-label" id="shops-label"></p>
+                <div class="timer-count" id="shops-count">--</div>
+                <div class="timer-bar"><div class="timer-bar-fill" id="shops-bar" style="width:0%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="food-related-section" aria-label="Related foods">
+            <p class="sidebar-carousel-heading en-text">Other Disappearing Foods</p>
+            <p class="sidebar-carousel-heading zh-text">其他瀕危食物</p>
+            <div id="food-carousel" class="food-carousel">
+              <div class="food-carousel-inner"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <span class="logo-main">Six Flavors · Six Memories</span>
+          <span class="logo-sub">六味 · 六憶</span>
+          <p class="en-text">Documenting Hong Kong's disappearing street food culture through research, oral history, and community memory.</p>
+          <p class="zh-text">透過研究、口述歷史及社群記憶，記錄香港正在消逝的街頭飲食文化。</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="en-text">Quick Links</h4>
+          <h4 class="zh-text">快速連結</h4>
+          <ul>
+            <li><a href="index.html"><span class="en-text">Home</span><span class="zh-text">主頁</span></a></li>
+            <li><a href="map.html"><span class="en-text">Food Map</span><span class="zh-text">食物地圖</span></a></li>
+            <li><a href="timeline.html"><span class="en-text">Timeline</span><span class="zh-text">時間軸</span></a></li>
+            <li><a href="memories.html"><span class="en-text">Memories</span><span class="zh-text">記憶</span></a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="en-text">About</h4>
+          <h4 class="zh-text">關於</h4>
+          <ul>
+            <li><a href="#"><span class="en-text">Our Mission</span><span class="zh-text">我們的使命</span></a></li>
+            <li><a href="#"><span class="en-text">Sources</span><span class="zh-text">資料來源</span></a></li>
+            <li><a href="#"><span class="en-text">Contact</span><span class="zh-text">聯絡</span></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/foods.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/food-page.js"></script>
+</body>
+</html>
